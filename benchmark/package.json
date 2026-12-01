@@ -18,7 +18,7 @@
     "autocannon": "^9.0.0",
     "fastify": "^5.11.0",
     "ioredis": "^6.0.0",
-    "knex": "^2.4.2",
+    "knex": "^3.3.0",
     "knex-repositories": "^4.0.0",
     "knex-utils": "^6.0.0",
     "layered-loader": "workspace:^",
