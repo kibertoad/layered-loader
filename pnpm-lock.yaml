@@ -198,8 +198,8 @@ importers:
         specifier: ^27.2.0
         version: 27.2.0(zod@4.6.7)
       '@message-queue-toolkit/sns':
-        specifier: ^26.2.1
-        version: 26.2.1(@aws-sdk/client-sns@3.1183.0)(@aws-sdk/client-sqs@3.1183.0)(@aws-sdk/client-sts@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@27.2.2(@aws-sdk/client-sqs@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7)
+        specifier: ^27.2.2
+        version: 27.2.2(@aws-sdk/client-sns@3.1183.0)(@aws-sdk/client-sqs@3.1183.0)(@aws-sdk/client-sts@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@27.2.2(@aws-sdk/client-sqs@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7)
       '@message-queue-toolkit/sqs':
         specifier: ^27.2.2
         version: 27.2.2(@aws-sdk/client-sqs@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7)
@@ -497,17 +497,17 @@ packages:
     peerDependencies:
       zod: '>=3.25.67'
 
-  '@message-queue-toolkit/sns@26.2.1':
-    resolution: {integrity: sha512-xrvU/0+vtB574RvIHX36ERUpJV9MjYeAtUA/kiHOwcwuPp2+dccME89WuQCxDoAa0/u1n1hVm+7B/zLiKKkOag==}
+  '@message-queue-toolkit/sns@27.2.2':
+    resolution: {integrity: sha512-4ITMeYaSjmBhyJ8J8C4QvhEELHy3AoXRAe9qFzZctOAE/rTEXx+ytxce6vPUbNCZEDF9HBKt0GGUD6OC4ANOvg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@aws-sdk/client-sns': ^3.632.0
-      '@aws-sdk/client-sqs': ^3.1061.0
+      '@aws-sdk/client-sqs': ^3.1093.0
       '@aws-sdk/client-sts': ^3.632.0
       '@message-queue-toolkit/core': '>=26.0.0'
       '@message-queue-toolkit/schemas': '>=7.0.0'
       '@message-queue-toolkit/sqs': '>=26.0.0'
-      zod: '>=3.25.76 <5.0.0'
+      zod: ^4.5.0
 
   '@message-queue-toolkit/sqs@27.2.2':
     resolution: {integrity: sha512-ZDQwm45Ez3XeHHzM5M1Wvav2cuy46yJXQc2/CS8s33hXXZO0dOsVojtFMs05eVrabmdlUD/XJYytbETnJTYYLw==}
@@ -1781,12 +1781,6 @@ packages:
     resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
     engines: {node: '>= 10.x'}
 
-  sqs-consumer@15.0.3:
-    resolution: {integrity: sha512-Vmu+Noa7C1eiNI9+yfk9mmxWoJvCJXQ7q2UOWkF9kgIADVDqrYPcJYa20Q6v/AMm2WrX+RHuQKJH7McHvbgSsA==}
-    engines: {node: '>=22.0.0'}
-    peerDependencies:
-      '@aws-sdk/client-sqs': ^3.1072.0
-
   sqs-consumer@15.0.5:
     resolution: {integrity: sha512-MHnJejrtbT1MvjGUEcM6ZPlMgJNQrsP64gmsJS2cqEK6J0H8YyDH2rlYHf6KECSKkyKroI4UQSZGCYx7+xhpjQ==}
     engines: {node: '>=22.0.0'}
@@ -2427,7 +2421,7 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@message-queue-toolkit/sns@26.2.1(@aws-sdk/client-sns@3.1183.0)(@aws-sdk/client-sqs@3.1183.0)(@aws-sdk/client-sts@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@27.2.2(@aws-sdk/client-sqs@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7)':
+  '@message-queue-toolkit/sns@27.2.2(@aws-sdk/client-sns@3.1183.0)(@aws-sdk/client-sqs@3.1183.0)(@aws-sdk/client-sts@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@27.2.2(@aws-sdk/client-sqs@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
       '@aws-sdk/client-sns': 3.1183.0
       '@aws-sdk/client-sqs': 3.1183.0
@@ -2436,7 +2430,7 @@ snapshots:
       '@message-queue-toolkit/core': 27.2.0(zod@4.6.7)
       '@message-queue-toolkit/schemas': 8.1.0(zod@4.6.7)
       '@message-queue-toolkit/sqs': 27.2.2(@aws-sdk/client-sqs@3.1183.0)(@message-queue-toolkit/core@27.2.0(zod@4.6.7))(supports-color@7.2.0)(zod@4.6.7)
-      sqs-consumer: 15.0.3(@aws-sdk/client-sqs@3.1183.0)(supports-color@7.2.0)
+      sqs-consumer: 15.0.5(@aws-sdk/client-sqs@3.1183.0)(supports-color@7.2.0)
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -3550,13 +3544,6 @@ snapshots:
   source-map-js@1.2.4: {}
 
   split2@4.2.0: {}
-
-  sqs-consumer@15.0.3(@aws-sdk/client-sqs@3.1183.0)(supports-color@7.2.0):
-    dependencies:
-      '@aws-sdk/client-sqs': 3.1183.0
-      debug: 4.4.3(supports-color@7.2.0)
-    transitivePeerDependencies:
-      - supports-color
 
   sqs-consumer@15.0.5(@aws-sdk/client-sqs@3.1183.0)(supports-color@7.2.0):
     dependencies:
