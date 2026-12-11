@@ -79,6 +79,27 @@ describe('buildSnsTriggerConsumerOptions', () => {
     expect(options.subscriptionConfig?.Attributes?.FilterPolicy).toBeUndefined()
   })
 
+  it('drops the filter policy from a locate-only subscription without adding updateAttributesIfExists', () => {
+    const options = buildSnsTriggerConsumerOptions(
+      {
+        locatorConfig: { topicName: 't', queueUrl: 'http://localhost/q' },
+        subscriptionConfig: {
+          locateOnly: true,
+          Attributes: {
+            FilterPolicy: JSON.stringify({ type: ['__never__'] }),
+            RawMessageDelivery: 'true',
+          },
+        },
+      },
+      buildBindings(),
+    )
+
+    expect(options.subscriptionConfig).toEqual({
+      locateOnly: true,
+      Attributes: { RawMessageDelivery: 'true' },
+    })
+  })
+
   it('defaults updateAttributesIfExists to false when no subscriptionConfig is given', () => {
     const options = buildSnsTriggerConsumerOptions(
       { creationConfig: { topic: { Name: 't' }, queue: { QueueName: 'q' } } },
