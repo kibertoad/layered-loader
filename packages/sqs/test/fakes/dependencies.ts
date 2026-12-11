@@ -1,9 +1,9 @@
-import { globalLogger } from '@lokalise/node-core'
 import {
-  NoopObservabilityManager,
   type ErrorReporter,
+  globalLogger,
+  NoopObservabilityManager,
   type TransactionObservabilityManager,
-} from '@lokalise/node-core'
+} from '@lokalise/observability'
 import {
   type SNSDependencies,
   SnsConsumerErrorResolver,

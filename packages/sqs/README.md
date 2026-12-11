@@ -38,10 +38,11 @@ The implementation is built on top of [`@message-queue-toolkit/sns`](https://git
 
 ```bash
 npm install @layered-loader/sqs layered-loader
-# Plus the AWS SDK clients and message-queue-toolkit (peer deps):
+# Plus the AWS SDK clients, message-queue-toolkit and zod (peer deps), and
+# @lokalise/observability for the logger used in the examples below:
 npm install \
   @aws-sdk/client-sns @aws-sdk/client-sqs @aws-sdk/client-sts \
-  @lokalise/node-core \
+  @lokalise/observability \
   @message-queue-toolkit/core @message-queue-toolkit/sns @message-queue-toolkit/sqs \
   zod
 ```
@@ -70,7 +71,7 @@ The simplest setup mirrors the built-in Redis pair: each application instance ge
 import { SNSClient } from '@aws-sdk/client-sns'
 import { SQSClient } from '@aws-sdk/client-sqs'
 import { STSClient } from '@aws-sdk/client-sts'
-import { globalLogger, NoopObservabilityManager } from '@lokalise/node-core'
+import { globalLogger, NoopObservabilityManager } from '@lokalise/observability'
 import { SnsConsumerErrorResolver } from '@message-queue-toolkit/sns'
 import { Loader } from 'layered-loader/core'
 import { createNotificationPair } from '@layered-loader/sqs'
