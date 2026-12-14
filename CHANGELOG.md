@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.0.0
+
+### Major Changes
+
+- [#437](https://github.com/kibertoad/layered-loader/pull/437) [`d9e371b`](https://github.com/kibertoad/layered-loader/commit/d9e371b0ea2fa7ce9c7f8f10cf43acf2fb37a972) Thanks [@kibertoad](https://github.com/kibertoad)! - Require Node.js 24 or later. Node.js 22 is no longer supported.
+
 ## 17.0.0
 
 ### Breaking
