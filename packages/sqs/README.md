@@ -47,7 +47,7 @@ npm install \
   zod
 ```
 
-Node 24+ is required.
+Node 24.13.1 or later is required.
 
 The examples pass `@lokalise/observability`'s `globalLogger`, which matches the logger type of `@message-queue-toolkit` 28 and later. On 26 or 27, pass a `@lokalise/node-core` logger instead.
 
