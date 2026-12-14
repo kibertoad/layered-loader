@@ -57,7 +57,7 @@ do not restate it here.
 
 ## Working in this repo
 
-- Node 22+, ESM-only, pnpm. `pnpm run lint` runs both Biome and `tsc --noEmit`.
+- Node 24+, ESM-only, pnpm. `pnpm run lint` runs both Biome and `tsc --noEmit`.
 - `pnpm run test` needs a local Redis for `test/redis/**`: `pnpm run docker:start` first.
 - Coverage thresholds are enforced (100% lines/statements); new `lib/` code needs tests.
 - `pnpm run lint:packaging` runs `publint` and `attw` — run it after touching the `exports` map.
