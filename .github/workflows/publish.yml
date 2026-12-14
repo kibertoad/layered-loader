@@ -1,17 +1,102 @@
 name: publish
 
+# Releases run on the push to main that merging a pull request creates, not on
+# the pull_request event: a pull request opened from a fork only gets a
+# read-only token, so it could not push the release commit and tags. The push
+# runs the code already merged into main, whichever repository the pull
+# request came from. The release level comes from the pull request's `patch`,
+# `minor` or `major` label.
+#
+# Run it by hand with a pull request number to release a pull request that
+# is already merged, for example one whose release failed or that was
+# labelled after merging. It releases from the current main.
+
 on:
-  pull_request:
-    types:
-      - closed
+  push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: 'Number of the merged pull request to release'
+        required: true
+        type: number
 
 permissions: {}
 
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
 jobs:
+  resolve:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: read
+
+    outputs:
+      bump: ${{ steps.pr.outputs.bump }}
+      base-sha: ${{ steps.pr.outputs.base-sha }}
+      merge-sha: ${{ steps.pr.outputs.merge-sha }}
+
+    steps:
+      - name: Find the merged pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_NUMBER: ${{ inputs.pr-number }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            pr=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
+            if [ "$(jq -r '.merged_at // empty' <<< "$pr")" = "" ] || [ "$(jq -r '.base.ref' <<< "$pr")" != "main" ]; then
+              echo "::error::Pull request #$PR_NUMBER is not merged into main."
+              exit 1
+            fi
+            base_sha=$(jq -r '.base.sha' <<< "$pr")
+            merge_sha=$(jq -r '.merge_commit_sha' <<< "$pr")
+          else
+            pr=$(gh api "repos/$GH_REPO/commits/$PUSH_SHA/pulls" \
+              --jq '[.[] | select(.merged_at != null and .base.ref == "main")] | first // empty')
+            if [ -z "$pr" ]; then
+              echo "No merged pull request for $PUSH_SHA. Nothing to release."
+              exit 0
+            fi
+            base_sha=$PUSH_BEFORE
+            merge_sha=$PUSH_SHA
+          fi
+
+          labels=$(jq -r '[.labels[].name] | join(",")' <<< "$pr")
+          case ",$labels," in
+            *,major,*) bump=major ;;
+            *,minor,*) bump=minor ;;
+            *,patch,*) bump=patch ;;
+            *) bump="" ;;
+          esac
+
+          number=$(jq -r '.number' <<< "$pr")
+          if [ -z "$bump" ]; then
+            echo "Pull request #$number has no patch, minor or major label. Nothing to release."
+          else
+            echo "Releasing pull request #$number as $bump, diffing $base_sha..$merge_sha"
+          fi
+
+          {
+            echo "bump=$bump"
+            echo "base-sha=$base_sha"
+            echo "merge-sha=$merge_sha"
+          } >> "$GITHUB_OUTPUT"
+
   publish:
-    if: github.event.pull_request.merged == true && (contains(github.event.pull_request.labels.*.name, 'patch') || contains(github.event.pull_request.labels.*.name, 'minor') || contains(github.event.pull_request.labels.*.name, 'major'))
+    needs: resolve
+    if: needs.resolve.outputs.bump != ''
     runs-on: ubuntu-latest
 
     permissions:
@@ -22,6 +107,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           # Full history so we can diff between the PR's base SHA and the
           # merge commit SHA regardless of how the PR was merged
           # (merge commit / squash / rebase).
@@ -43,28 +129,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-      - name: Determine version bump
-        id: version
-        env:
-          IS_MAJOR: ${{ contains(github.event.pull_request.labels.*.name, 'major') }}
-          IS_MINOR: ${{ contains(github.event.pull_request.labels.*.name, 'minor') }}
-        run: |
-          if [ "$IS_MAJOR" = "true" ]; then
-            echo "bump=major" >> "$GITHUB_OUTPUT"
-          elif [ "$IS_MINOR" = "true" ]; then
-            echo "bump=minor" >> "$GITHUB_OUTPUT"
-          else
-            echo "bump=patch" >> "$GITHUB_OUTPUT"
-          fi
-
       # Diff between the PR's base SHA and merge commit SHA to find which
       # workspace packages received source-level changes. Only those packages
       # are bumped, tagged, and published.
       - name: Detect changed packages
         id: changes
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          BASE_SHA: ${{ needs.resolve.outputs.base-sha }}
+          MERGE_SHA: ${{ needs.resolve.outputs.merge-sha }}
         run: |
           set -euo pipefail
           echo "Diffing $BASE_SHA..$MERGE_SHA"
@@ -125,14 +197,14 @@ jobs:
       - name: Bump root version
         if: steps.changes.outputs.root == 'true'
         env:
-          BUMP: ${{ steps.version.outputs.bump }}
+          BUMP: ${{ needs.resolve.outputs.bump }}
         run: npm version "$BUMP" --no-git-tag-version
 
       - name: Bump @layered-loader/sqs version
         if: steps.changes.outputs.sqs == 'true'
         working-directory: packages/sqs
         env:
-          BUMP: ${{ steps.version.outputs.bump }}
+          BUMP: ${{ needs.resolve.outputs.bump }}
         run: npm version "$BUMP" --no-git-tag-version
 
       - name: Fix formatting
