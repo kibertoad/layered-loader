@@ -1,6 +1,6 @@
 {
   "name": "@layered-loader/sqs",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "SNS/SQS remote invalidation adapter for layered-loader",
   "license": "MIT",
   "type": "module",
