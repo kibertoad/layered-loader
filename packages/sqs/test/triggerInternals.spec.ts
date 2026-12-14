@@ -50,7 +50,7 @@ describe('buildSnsTriggerConsumerOptions', () => {
 
     expect(options.subscriptionConfig?.Attributes).toBeUndefined()
     // ...but the caller's other subscription settings are preserved.
-    expect(options.subscriptionConfig?.updateAttributesIfExists).toBe(true)
+    expect(options.subscriptionConfig).toMatchObject({ updateAttributesIfExists: true })
   })
 
   it('preserves a subscription-level RedrivePolicy while dropping the filter policy', () => {
@@ -106,7 +106,7 @@ describe('buildSnsTriggerConsumerOptions', () => {
       buildBindings(),
     )
 
-    expect(options.subscriptionConfig?.updateAttributesIfExists).toBe(false)
+    expect(options.subscriptionConfig).toMatchObject({ updateAttributesIfExists: false })
   })
 
   it('forwards a spread-in subscriptionDeadLetterQueue untouched', () => {
