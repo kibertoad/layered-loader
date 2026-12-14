@@ -1,6 +1,6 @@
 {
   "name": "layered-loader",
-  "version": "16.1.1",
+  "version": "17.0.0",
   "description": "Data loader with support for caching and fallback data sources ",
   "license": "MIT",
   "maintainers": [
@@ -49,7 +49,7 @@
     "lint:redis-compat": "tsc -p tsconfig.redis-compat.json"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "packageManager": "pnpm@12.3.4",
   "repository": {
@@ -83,13 +83,13 @@
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.2",
     "@types/node": "^26.1.2",
-    "@vitest/coverage-v8": "^4.1.10",
-    "del-cli": "^7.0.0",
+    "@vitest/coverage-v8": "^5.1.1",
+    "del-cli": "^8.0.1",
     "ioredis": "^6.0.0",
     "publint": "^0.3.22",
     "rfdc": "^1.4.1",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.1"
   },
   "files": [
     "README.md",

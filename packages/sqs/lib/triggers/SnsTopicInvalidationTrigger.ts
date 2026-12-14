@@ -144,20 +144,35 @@ export function buildSnsTriggerConsumerOptions<TTarget>(
 function stripSubscriptionFilterPolicy(
   subscriptionConfig: SnsTopicSourceConfig['subscriptionConfig'],
 ): SnsTopicSourceConfig['subscriptionConfig'] {
+  if (subscriptionConfig?.locateOnly) {
+    const { Attributes, ...rest } = subscriptionConfig
+    return { ...rest, ...withoutFilterPolicy(Attributes) }
+  }
+
   const { Attributes, updateAttributesIfExists, ...rest } = subscriptionConfig ?? {}
-  const {
-    FilterPolicy: _filterPolicy,
-    FilterPolicyScope: _filterPolicyScope,
-    ...remainingAttributes
-  } = Attributes ?? {}
 
   return {
     updateAttributesIfExists: updateAttributesIfExists ?? false,
     ...rest,
-    // Omit Attributes entirely when nothing but the filter policy was present,
-    // so the subscription stays accept-all instead of carrying an empty object.
-    ...(Object.keys(remainingAttributes).length > 0 ? { Attributes: remainingAttributes } : {}),
+    ...withoutFilterPolicy(Attributes),
   }
+}
+
+/**
+ * Remove the filter-policy keys from subscription attributes. Omits Attributes
+ * entirely when nothing but the filter policy was present, so the subscription
+ * stays accept-all instead of carrying an empty object.
+ */
+function withoutFilterPolicy(
+  attributes: Record<string, string> | undefined,
+): { Attributes?: Record<string, string> } {
+  const {
+    FilterPolicy: _filterPolicy,
+    FilterPolicyScope: _filterPolicyScope,
+    ...remainingAttributes
+  } = attributes ?? {}
+
+  return Object.keys(remainingAttributes).length > 0 ? { Attributes: remainingAttributes } : {}
 }
 
 /** Human-readable channel name derived from an SNS-topic source config. */

@@ -50,7 +50,7 @@ describe('buildSnsTriggerConsumerOptions', () => {
 
     expect(options.subscriptionConfig?.Attributes).toBeUndefined()
     // ...but the caller's other subscription settings are preserved.
-    expect(options.subscriptionConfig?.updateAttributesIfExists).toBe(true)
+    expect(options.subscriptionConfig).toMatchObject({ updateAttributesIfExists: true })
   })
 
   it('preserves a subscription-level RedrivePolicy while dropping the filter policy', () => {
@@ -79,13 +79,34 @@ describe('buildSnsTriggerConsumerOptions', () => {
     expect(options.subscriptionConfig?.Attributes?.FilterPolicy).toBeUndefined()
   })
 
+  it('drops the filter policy from a locate-only subscription without adding updateAttributesIfExists', () => {
+    const options = buildSnsTriggerConsumerOptions(
+      {
+        locatorConfig: { topicName: 't', queueUrl: 'http://localhost/q' },
+        subscriptionConfig: {
+          locateOnly: true,
+          Attributes: {
+            FilterPolicy: JSON.stringify({ type: ['__never__'] }),
+            RawMessageDelivery: 'true',
+          },
+        },
+      },
+      buildBindings(),
+    )
+
+    expect(options.subscriptionConfig).toEqual({
+      locateOnly: true,
+      Attributes: { RawMessageDelivery: 'true' },
+    })
+  })
+
   it('defaults updateAttributesIfExists to false when no subscriptionConfig is given', () => {
     const options = buildSnsTriggerConsumerOptions(
       { creationConfig: { topic: { Name: 't' }, queue: { QueueName: 'q' } } },
       buildBindings(),
     )
 
-    expect(options.subscriptionConfig?.updateAttributesIfExists).toBe(false)
+    expect(options.subscriptionConfig).toMatchObject({ updateAttributesIfExists: false })
   })
 
   it('forwards a spread-in subscriptionDeadLetterQueue untouched', () => {
