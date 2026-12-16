@@ -197,7 +197,7 @@ importers:
         version: 0.18.5
       '@aws-sdk/client-sns':
         specifier: ^3.1101.0
-        version: 3.1186.0
+        version: 3.1187.0
       '@aws-sdk/client-sqs':
         specifier: ^3.1101.0
         version: 3.1187.0
@@ -212,7 +212,7 @@ importers:
         version: 29.0.0(pino@10.4.0)(zod@4.6.7)
       '@message-queue-toolkit/sns':
         specifier: ^29.0.0
-        version: 29.0.0(@aws-sdk/client-sns@3.1186.0)(@aws-sdk/client-sqs@3.1187.0)(@aws-sdk/client-sts@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@29.0.0(@aws-sdk/client-sqs@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7)
+        version: 29.0.0(@aws-sdk/client-sns@3.1187.0)(@aws-sdk/client-sqs@3.1187.0)(@aws-sdk/client-sts@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@29.0.0(@aws-sdk/client-sqs@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7)
       '@message-queue-toolkit/sqs':
         specifier: ^29.0.0
         version: 29.0.0(@aws-sdk/client-sqs@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7)
@@ -266,8 +266,8 @@ packages:
     resolution: {integrity: sha512-vBbIL3dsLsCLfoq7M8PXAybnPkFz7hbGiy6l+RCA81z6vXS88HfxPuxT+e3iuNjR4gXS7QxRSJa/4oSbsEc/Ag==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-sns@3.1186.0':
-    resolution: {integrity: sha512-HTRW/Z+/dVA00O6gVidMUWOYwrvOoyx4p61yo1B7mhE6pTX7g4hFlHxpX5gg5WoWqPSgegg9Dc6llARwVIuI/w==}
+  '@aws-sdk/client-sns@3.1187.0':
+    resolution: {integrity: sha512-fJiFpEm/CkwIIkuWgidloWoMP/RBek3cgTeNA1KE98SlJcRzOufCBVT1nXS5tM5AN7vLx0TvfkOMK93ph4yrdg==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-sqs@3.1187.0':
@@ -2323,7 +2323,7 @@ snapshots:
       '@smithy/types': 4.20.0
       tslib: 2.9.1
 
-  '@aws-sdk/client-sns@3.1186.0':
+  '@aws-sdk/client-sns@3.1187.0':
     dependencies:
       '@aws-sdk/core': 3.981.3
       '@aws-sdk/credential-provider-node': 3.972.101
@@ -2942,9 +2942,9 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@message-queue-toolkit/sns@29.0.0(@aws-sdk/client-sns@3.1186.0)(@aws-sdk/client-sqs@3.1187.0)(@aws-sdk/client-sts@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@29.0.0(@aws-sdk/client-sqs@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7)':
+  '@message-queue-toolkit/sns@29.0.0(@aws-sdk/client-sns@3.1187.0)(@aws-sdk/client-sqs@3.1187.0)(@aws-sdk/client-sts@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(@message-queue-toolkit/schemas@8.1.0(zod@4.6.7))(@message-queue-toolkit/sqs@29.0.0(@aws-sdk/client-sqs@3.1187.0)(@message-queue-toolkit/core@29.0.0(pino@10.4.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7))(pino@10.4.0)(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
-      '@aws-sdk/client-sns': 3.1186.0
+      '@aws-sdk/client-sns': 3.1187.0
       '@aws-sdk/client-sqs': 3.1187.0
       '@aws-sdk/client-sts': 3.1187.0
       '@lokalise/errors': 2.3.0(zod@4.6.7)
@@ -3543,7 +3543,7 @@ snapshots:
   fauxqs@2.15.0(typescript@7.0.2):
     dependencies:
       '@aws-sdk/client-s3': 3.1175.0
-      '@aws-sdk/client-sns': 3.1186.0
+      '@aws-sdk/client-sns': 3.1187.0
       '@aws-sdk/client-sqs': 3.1187.0
       '@fastify/cors': 11.4.3
       '@smithy/node-http-handler': 4.14.2
