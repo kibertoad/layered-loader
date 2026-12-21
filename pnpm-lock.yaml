@@ -136,7 +136,7 @@ importers:
         version: 8.0.1
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.1(supports-color@7.2.0)
+        version: 6.2.0(supports-color@7.2.0)
       publint:
         specifier: ^0.3.22
         version: 0.3.25
@@ -163,7 +163,7 @@ importers:
         version: 5.12.9
       ioredis:
         specifier: ^6.0.0
-        version: 6.1.1(supports-color@7.2.0)
+        version: 6.2.0(supports-color@7.2.0)
       knex:
         specifier: ^3.3.0
         version: 3.3.0(pg@8.23.1)(supports-color@7.2.0)
@@ -1465,8 +1465,8 @@ packages:
     resolution: {integrity: sha512-Ju0Bz/cEia55xDwUWEa8+olFpCiQoypjnQySseKtmjNrnps3P+xfpUmGr90T7yjlVJmOtybRvPXhKMbHr+fWnw==}
     engines: {node: '>= 0.10'}
 
-  ioredis@6.1.1:
-    resolution: {integrity: sha512-aLLXoW/hhTysX3B2DFhVRZSaJ2J58xWDh7Z96Eyvph8sYQI7TBTzQ2emR7dqdHO+2+JpfVJut5zaXHYFJQRhVQ==}
+  ioredis@6.2.0:
+    resolution: {integrity: sha512-83CkI1bvtxX/Cw02kXUpLe4vrc5UX1N4q3iQawwXTiM2/+G0zSzkvUrTxn8fW4dCuWe5yDOd/HoYfmGLtk4Nfg==}
     engines: {node: '>=20.0.0'}
 
   ipaddr.js@2.5.0:
@@ -3664,7 +3664,7 @@ snapshots:
 
   interpret@2.2.0: {}
 
-  ioredis@6.1.1(supports-color@7.2.0):
+  ioredis@6.2.0(supports-color@7.2.0):
     dependencies:
       '@ioredis/commands': 2.4.0
       debug: 4.4.3(supports-color@7.2.0)
