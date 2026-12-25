@@ -181,7 +181,7 @@ importers:
         version: 8.23.1
       systeminformation:
         specifier: ^6.0.2
-        version: 6.0.2
+        version: 6.0.4
     devDependencies:
       '@types/autocannon':
         specifier: ^7.12.7
@@ -2099,8 +2099,8 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  systeminformation@6.0.2:
-    resolution: {integrity: sha512-Gf4gIen6xdwP+fQ+zCszeEGl36TJOa0TsxkjGL4VO4yzMnwI2OJnPLiiux2E4As4ZxrvbVKSy60Cq0uvDS1naQ==}
+  systeminformation@6.0.4:
+    resolution: {integrity: sha512-QpQyjF5qQqb9WZK6ZlXE3QB2T3kTkUw7+j8an981U0GFGLbf1bhH3GjmRjLBtkQG8Yav+Wg7eKaALqW/jcau6w==}
     engines: {node: '>=20.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
@@ -4335,7 +4335,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  systeminformation@6.0.2: {}
+  systeminformation@6.0.4: {}
 
   tagged-tag@1.0.0: {}
 
